@@ -1,5 +1,3 @@
-release_deploy.yml
-
 name: Release e Deploy em Producao
 
 on:
@@ -12,25 +10,22 @@ jobs:
 
     permissions:
       contents: write
-      pages: write
-      id-token: write
 
     steps:
       - name: Baixar codigo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Criar Release no GitHub
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Release v1.0.0 - Versao Oficial
-          body: |
-            Nova versao publicada com sucesso via pipeline CI/CD no GitHub Pages!
+          tag_name: v1.0.${{ github.run_number }}
+          name: Release v1.0.${{ github.run_number }}
+          body: Nova versao publicada com sucesso via pipeline CI/CD no GitHub Pages!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy no GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./
