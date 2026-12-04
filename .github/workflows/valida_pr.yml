@@ -1,0 +1,7 @@
+valida_pr.yml
+
+name: Validacao de PR - CI
+
+on:
+  pull_request:
+    branches: [ "develop", "master", "main" ]
